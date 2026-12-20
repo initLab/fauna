@@ -24,8 +24,9 @@ section.container
           thead
             tr
               th.col-2[scope='col'] = UserRole.human_attribute_name :role
-              th.col-4[scope='col'] = UserRole.human_attribute_name :start_time
-              th.col-4[scope='col'] = UserRole.human_attribute_name :end_time
+              th.col-2[scope='col'] = UserRole.human_attribute_name :start_time
+              th.col-2[scope='col'] = UserRole.human_attribute_name :end_time
+              th.col-4[scope='col'] = UserRole.human_attribute_name :description
               th.col-2
           tbody
             - @user.user_roles.order(end_time: :desc).each do |ur|
@@ -33,6 +34,7 @@ section.container
                 td = ur.role.localized_name
                 td = ur.start_time.localtime
                 td = ur.end_time&.localtime
+                td = ur.description
                 td
                   = form_tag fauna_user_role_assignment_path(id: ur.role_id), method: :delete, class: 'd-grid' do
                     = hidden_field_tag :start_time, value: ur.start_time
@@ -44,8 +46,9 @@ section.container
           thead
             tr
               th.col-2[scope='col'] = UserRole.human_attribute_name :role
-              th.col-4[scope='col'] = UserRole.human_attribute_name :start_time
-              th.col-4[scope='col'] = UserRole.human_attribute_name :end_time
+              th.col-2[scope='col'] = UserRole.human_attribute_name :start_time
+              th.col-2[scope='col'] = UserRole.human_attribute_name :end_time
+              th.col-4[scope='col'] = UserRole.human_attribute_name :description
               th.col-2
           tbody
             - @user.user_roles.future.order(end_time: :desc).each do |ur|
@@ -53,6 +56,7 @@ section.container
                 td = ur.role.localized_name
                 td = ur.start_time.localtime
                 td = ur.end_time&.localtime
+                td = ur.description
                 td
                   = form_tag fauna_user_role_assignment_path(id: ur.role_id), method: :delete, class: 'd-grid' do
                     = hidden_field_tag :start_time, value: ur.start_time
@@ -64,14 +68,15 @@ section.container
           thead
             tr
               th.col-2[scope='col'] = UserRole.human_attribute_name :role
-              th.col-4[scope='col'] = UserRole.human_attribute_name :start_time
-              th.col-4[scope='col'] = UserRole.human_attribute_name :end_time
+              th.col-2[scope='col'] = UserRole.human_attribute_name :start_time
+              th.col-2[scope='col'] = UserRole.human_attribute_name :end_time
+              th.col-4[scope='col'] = UserRole.human_attribute_name :description
               th.col-2
-
           tbody
             - @user.user_roles.expired.order(end_time: :desc).each do |ur|
               tr
                 td = ur.role.localized_name
                 td = ur.start_time.localtime
                 td = ur.end_time&.localtime
+                td = ur.description
                 td

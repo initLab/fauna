@@ -68,6 +68,7 @@ bg:
         role: Роля
         start_time: Начало
         end_time: Край
+        description: Описание
   mailers:
     unlocks:
       hello: "Здравейте, %{name}!"

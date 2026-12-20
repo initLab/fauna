@@ -2,11 +2,14 @@
   .col-lg-2.col-12
     = f.label :role, class: 'form-label fw-bold'
     = f.select :role, Role.all.map { |r| [r.localized_name.to_s, r.id] }, {}, { required: true, selected: nil, class: 'form-select' }
-  .col-md-6.col-lg-4.col-12
+  .col-md-6.col-lg-2.col-12
     = f.label :start_time, class: 'form-label fw-bold'
     = f.datetime_field :start_time, as: :date, html5: true, class: 'form-control', value: Time.current, step: 'any'
-  .col-md-6.col-lg-4.col-12
+  .col-md-6.col-lg-2.col-12
     = f.label :end_time, class: 'form-label fw-bold'
     = f.datetime_field :end_time, as: :date, html5: true, class: 'form-control', step: 'any'
+  .col-lg-4.col-12
+    = f.label :description, class: 'form-label fw-bold'
+    = f.text_field :description, required: false, class: 'form-control'
   .col-lg-2.col-12.d-grid
     = f.button :submit, class: 'btn btn-success'

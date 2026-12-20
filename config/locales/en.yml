@@ -62,6 +62,7 @@ en:
         role: Role
         start_time: From
         end_time: Until
+        description: Description
   mailers:
     unlocks:
       hello: "Hello, %{name}!"
