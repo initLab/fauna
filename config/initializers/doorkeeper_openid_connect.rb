@@ -5,6 +5,10 @@ Doorkeeper::OpenidConnect.configure do
     Rails.application.credentials.root_url
   end
 
+  end_session_endpoint do
+    Rails.application.routes.url_for({ host: request.base_url }, :destroy_user_session)
+  end
+
   signing_key Rails.application.credentials.oidc_signing_key
   # signing_key <<~KEY
   #   -----BEGIN RSA PRIVATE KEY-----
