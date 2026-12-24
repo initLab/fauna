@@ -45,7 +45,8 @@ class User < ApplicationRecord
   end
 
   def add_role(role, start_time = nil, end_time = nil, description = nil)
-    user_role = UserRole.new(user_id: id, role_id: role.id, start_time: start_time, end_time: end_time, description: description)
+    user_role = UserRole.new(user_id: id, role_id: role.id, start_time: start_time, end_time: end_time,
+                             description: description)
     user_role.save
   end
 

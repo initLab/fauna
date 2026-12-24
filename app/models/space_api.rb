@@ -19,9 +19,9 @@ class SpaceApi < OpenStruct
 
   def add_sensor(name:, data:)
     self.sensors ||= {}
-    self.sensors[name] ||= []
+    sensors[name] ||= []
 
-    self.sensors[name] << data
+    sensors[name] << data
   end
 
   def add_people_now_present

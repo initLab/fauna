@@ -102,7 +102,7 @@ module Fauna
           print @trusted_member
           delete :destroy, params: { user_id: @user.id, id: @trusted_member.id }, format: :js
 
-          expect(response).to have_http_status(:unprocessable_entity)
+          expect(response).to have_http_status(:unprocessable_content)
         end
       end
     end
